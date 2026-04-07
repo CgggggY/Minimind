@@ -1,0 +1,73 @@
+model/model_minimind.py
+    1.GQA的实现要把KV复制
+    2.transformer两次dropout,attention softmax一次,o.proj(output)一次
+    3.pytorch中矩阵相乘要求左边最后一维 = 右边倒数第二维，所以K转置：xk.transpose(-2, -1)
+    4.ffn使用的是swiGLU（swish+GLU），swish=x·sigmoid(x)
+    5.两次rmsnorm，第一次在QK上，第二次在ffn开始
+    6.kv cache在推理阶段使用，不在训练阶段使用；在解码器中使用，不在编码器中使用
+    7.训练时有logits和label的移位问题：logits的seq_len-1，label的seq_len后移
+    8.训练时logits全取出，推理时只取最后一个token的logit
+    9.ignore_index是在计算loss中continue的标签索引，往往是我们不希望训练的token：padding,sft中的assistant
+    10.cross_entropy=-log(softmax后的真实标签位对应的概率)
+    11.采样策略：温度/惩罚重复/top_k/top_p
+
+trainer/train_pretrain.py
+    1.分布式训练的分配与写法
+    2.续训的写法（从checkpoint继承并skip）
+
+trainer/train_full_sft.py
+    1.lr e-5量级 <cf> pretrain e-4量级
+    2.batch_size 16 <cf>pretrain 32
+    3.max_seq_len up
+    4.继承自pretrain
+
+dataset/lm_dataset.py
+    1.先对文本数据有与除了：概率添加系统提示词；概率删除思考模式
+    2.label是input_ids的clone，但是padding_label变成-100
+    3.sft_dataset中label和input_ids的构造
+
+notes.txt
+    1.iter+for循环的使用
+
+使用
+    1.分布式训练
+    CUDA_VISIBLE_DEVICES=0,2,4,5 \
+    torchrun --nproc_per_node=4 --master_port=29521 train_pretrain.py \
+        --data_path /home/buaachenguanyu/minillm_projects/minimind/dataset/pretrain_t2t_mini.clean.jsonl \
+        --save_dir /home/buaachenguanyu/minillm_projects/minimind/out \
+        --save_weight pretrain \
+        --epochs 2 \
+        --batch_size 16 \
+        --accumulation_steps 4 \
+        --learning_rate 5e-4 \
+        --num_workers 4 \
+        --log_interval 20 \
+        --save_interval 500 \
+        --hidden_size 768 \
+        --num_hidden_layers 8 \
+        --max_seq_len 340 \
+        --use_moe 0 \
+        --dtype bfloat16 \
+        --from_weight none \
+        --from_resume 0 \
+        --use_compile 0 \
+        2>&1 | tee -a /home/buaachenguanyu/minillm_projects/minimind/logs/pretrain_4gpu.log
+
+全局图
+    命令行参数(args)（通过train_pretrain/train_full_sft/eval传入）
+        → 组装成 MiniMindConfig
+        → init_model 建模型/加载旧权重/拿 tokenizer
+        → Dataset 把原始 json/jsonl 变成 input_ids + labels
+        → DataLoader 喂给训练循环
+        → model(input_ids, labels)
+        → forward 里算 logits、做 shift、算 CE loss
+        → optimizer/scaler/checkpoint 更新并保存。
+        推理时则是：eval_llm.py 负责拼 prompt / history，tokenizer 编码后送进 model.generate()，最后只把“新生成的后半段” decode 出来。
+
+学习经验
+    1.先定训练目标：我要学 next-token 预测，还是只学 assistant 回复？
+    2.再定数据契约：Dataset 输出什么？是 input_ids, labels，还是 x, y, mask？
+    3.再定模型契约：forward 是只回 logits，还是顺便根据 labels 直接回 loss？
+    4.再写训练入口：args → config → model/tokenizer → dataset → loader → optimizer。
+    5.最后补工具层：checkpoint、resume、DDP、日志、推理脚本。
+

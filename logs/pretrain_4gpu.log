@@ -1,0 +1,174 @@
+Generating train split: 0 examples [00:00, ? examples/s]
+Generating train split: 42289 examples [00:00, 283799.85 examples/s]W0401 01:19:06.361000 1896136 site-packages/torch/distributed/elastic/multiprocessing/api.py:1012] Sending process 1896224 closing signal SIGTERM
+W0401 01:19:06.362000 1896136 site-packages/torch/distributed/elastic/multiprocessing/api.py:1012] Sending process 1896225 closing signal SIGTERM
+W0401 01:19:06.362000 1896136 site-packages/torch/distributed/elastic/multiprocessing/api.py:1012] Sending process 1896227 closing signal SIGTERM
+E0401 01:19:06.642000 1896136 site-packages/torch/distributed/elastic/multiprocessing/api.py:986] failed (exitcode: 1) local_rank: 2 (pid: 1896226) of binary: /home/buaachenguanyu/anaconda3/envs/minimind/bin/python3.10
+Traceback (most recent call last):
+  File "/home/buaachenguanyu/anaconda3/envs/minimind/bin/torchrun", line 6, in <module>
+    sys.exit(main())
+  File "/home/buaachenguanyu/anaconda3/envs/minimind/lib/python3.10/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+    return f(*args, **kwargs)
+  File "/home/buaachenguanyu/anaconda3/envs/minimind/lib/python3.10/site-packages/torch/distributed/run.py", line 990, in main
+    run(args)
+  File "/home/buaachenguanyu/anaconda3/envs/minimind/lib/python3.10/site-packages/torch/distributed/run.py", line 981, in run
+    elastic_launch(
+  File "/home/buaachenguanyu/anaconda3/envs/minimind/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 170, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/home/buaachenguanyu/anaconda3/envs/minimind/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 317, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+train_pretrain.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-04-01_01:19:06
+  host      : user-NF5468-M7-A0-R0-00
+  rank      : 0 (local_rank: 0)
+  exitcode  : -15 (pid: 1896224)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 1896224
+[2]:
+  time      : 2026-04-01_01:19:06
+  host      : user-NF5468-M7-A0-R0-00
+  rank      : 1 (local_rank: 1)
+  exitcode  : -15 (pid: 1896225)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 1896225
+[3]:
+  time      : 2026-04-01_01:19:06
+  host      : user-NF5468-M7-A0-R0-00
+  rank      : 3 (local_rank: 3)
+  exitcode  : -15 (pid: 1896227)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 1896227
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-04-01_01:19:06
+  host      : user-NF5468-M7-A0-R0-00
+  rank      : 2 (local_rank: 2)
+  exitcode  : 1 (pid: 1896226)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+W0401 01:26:04.640000 1899182 site-packages/torch/distributed/run.py:851] 
+W0401 01:26:04.640000 1899182 site-packages/torch/distributed/run.py:851] *****************************************
+W0401 01:26:04.640000 1899182 site-packages/torch/distributed/run.py:851] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W0401 01:26:04.640000 1899182 site-packages/torch/distributed/run.py:851] *****************************************
+Model Params: 63.91M
+Trainable Params: 63.912M
+Epoch:[1/2](20/1122), loss: 7.7369, logits_loss: 7.7369, aux_loss: 0.0000, lr: 0.00049991, epoch_time: 1.0min
+Epoch:[1/2](40/1122), loss: 7.3173, logits_loss: 7.3173, aux_loss: 0.0000, lr: 0.00049965, epoch_time: 0.0min
+Epoch:[1/2](60/1122), loss: 7.2557, logits_loss: 7.2557, aux_loss: 0.0000, lr: 0.00049921, epoch_time: 0.0min
+Epoch:[1/2](80/1122), loss: 7.2288, logits_loss: 7.2288, aux_loss: 0.0000, lr: 0.00049859, epoch_time: 0.0min
+Epoch:[1/2](100/1122), loss: 7.1612, logits_loss: 7.1612, aux_loss: 0.0000, lr: 0.00049780, epoch_time: 0.0min
+Epoch:[1/2](120/1122), loss: 6.9537, logits_loss: 6.9537, aux_loss: 0.0000, lr: 0.00049683, epoch_time: 0.0min
+Epoch:[1/2](140/1122), loss: 6.7999, logits_loss: 6.7999, aux_loss: 0.0000, lr: 0.00049569, epoch_time: 0.0min
+Epoch:[1/2](160/1122), loss: 6.6690, logits_loss: 6.6690, aux_loss: 0.0000, lr: 0.00049438, epoch_time: 0.0min
+Epoch:[1/2](180/1122), loss: 6.5671, logits_loss: 6.5671, aux_loss: 0.0000, lr: 0.00049289, epoch_time: 0.0min
+Epoch:[1/2](200/1122), loss: 6.5121, logits_loss: 6.5121, aux_loss: 0.0000, lr: 0.00049124, epoch_time: 0.0min
+Epoch:[1/2](220/1122), loss: 6.5340, logits_loss: 6.5340, aux_loss: 0.0000, lr: 0.00048941, epoch_time: 0.0min
+Epoch:[1/2](240/1122), loss: 6.0935, logits_loss: 6.0935, aux_loss: 0.0000, lr: 0.00048742, epoch_time: 0.0min
+Epoch:[1/2](260/1122), loss: 6.1324, logits_loss: 6.1324, aux_loss: 0.0000, lr: 0.00048526, epoch_time: 0.0min
+Epoch:[1/2](280/1122), loss: 6.0868, logits_loss: 6.0868, aux_loss: 0.0000, lr: 0.00048293, epoch_time: 0.0min
+Epoch:[1/2](300/1122), loss: 5.6253, logits_loss: 5.6253, aux_loss: 0.0000, lr: 0.00048045, epoch_time: 0.0min
+Epoch:[1/2](320/1122), loss: 5.5743, logits_loss: 5.5743, aux_loss: 0.0000, lr: 0.00047780, epoch_time: 0.0min
+Epoch:[1/2](340/1122), loss: 5.5240, logits_loss: 5.5240, aux_loss: 0.0000, lr: 0.00047499, epoch_time: 0.0min
+Epoch:[1/2](360/1122), loss: 5.6675, logits_loss: 5.6675, aux_loss: 0.0000, lr: 0.00047202, epoch_time: 0.0min
+Epoch:[1/2](380/1122), loss: 5.3132, logits_loss: 5.3132, aux_loss: 0.0000, lr: 0.00046890, epoch_time: 0.0min
+Epoch:[1/2](400/1122), loss: 5.2890, logits_loss: 5.2890, aux_loss: 0.0000, lr: 0.00046563, epoch_time: 0.0min
+Epoch:[1/2](420/1122), loss: 4.9964, logits_loss: 4.9964, aux_loss: 0.0000, lr: 0.00046221, epoch_time: 0.0min
+Epoch:[1/2](440/1122), loss: 4.9783, logits_loss: 4.9783, aux_loss: 0.0000, lr: 0.00045864, epoch_time: 0.0min
+Epoch:[1/2](460/1122), loss: 4.9022, logits_loss: 4.9022, aux_loss: 0.0000, lr: 0.00045493, epoch_time: 0.0min
+Epoch:[1/2](480/1122), loss: 5.0031, logits_loss: 5.0031, aux_loss: 0.0000, lr: 0.00045108, epoch_time: 0.0min
+Epoch:[1/2](500/1122), loss: 4.6925, logits_loss: 4.6925, aux_loss: 0.0000, lr: 0.00044709, epoch_time: 0.0min
+Epoch:[1/2](520/1122), loss: 4.7106, logits_loss: 4.7106, aux_loss: 0.0000, lr: 0.00044296, epoch_time: 0.0min
+Epoch:[1/2](540/1122), loss: 4.8177, logits_loss: 4.8177, aux_loss: 0.0000, lr: 0.00043871, epoch_time: 0.0min
+Epoch:[1/2](560/1122), loss: 4.6780, logits_loss: 4.6780, aux_loss: 0.0000, lr: 0.00043432, epoch_time: 0.0min
+Epoch:[1/2](580/1122), loss: 4.4812, logits_loss: 4.4812, aux_loss: 0.0000, lr: 0.00042981, epoch_time: 0.0min
+Epoch:[1/2](600/1122), loss: 4.2791, logits_loss: 4.2791, aux_loss: 0.0000, lr: 0.00042518, epoch_time: 0.0min
+Epoch:[1/2](620/1122), loss: 4.3265, logits_loss: 4.3265, aux_loss: 0.0000, lr: 0.00042043, epoch_time: 0.0min
+Epoch:[1/2](640/1122), loss: 4.2522, logits_loss: 4.2522, aux_loss: 0.0000, lr: 0.00041557, epoch_time: 0.0min
+Epoch:[1/2](660/1122), loss: 4.1896, logits_loss: 4.1896, aux_loss: 0.0000, lr: 0.00041059, epoch_time: 0.0min
+Epoch:[1/2](680/1122), loss: 4.4318, logits_loss: 4.4318, aux_loss: 0.0000, lr: 0.00040551, epoch_time: 0.0min
+Epoch:[1/2](700/1122), loss: 4.2339, logits_loss: 4.2339, aux_loss: 0.0000, lr: 0.00040033, epoch_time: 0.0min
+Epoch:[1/2](720/1122), loss: 4.1374, logits_loss: 4.1374, aux_loss: 0.0000, lr: 0.00039505, epoch_time: 0.0min
+Epoch:[1/2](740/1122), loss: 4.4376, logits_loss: 4.4376, aux_loss: 0.0000, lr: 0.00038968, epoch_time: 0.0min
+Epoch:[1/2](760/1122), loss: 3.9347, logits_loss: 3.9347, aux_loss: 0.0000, lr: 0.00038421, epoch_time: 0.0min
+Epoch:[1/2](780/1122), loss: 4.3405, logits_loss: 4.3405, aux_loss: 0.0000, lr: 0.00037866, epoch_time: 0.0min
+Epoch:[1/2](800/1122), loss: 3.9675, logits_loss: 3.9675, aux_loss: 0.0000, lr: 0.00037303, epoch_time: 0.0min
+Epoch:[1/2](820/1122), loss: 4.1995, logits_loss: 4.1995, aux_loss: 0.0000, lr: 0.00036732, epoch_time: 0.0min
+Epoch:[1/2](840/1122), loss: 3.9697, logits_loss: 3.9697, aux_loss: 0.0000, lr: 0.00036154, epoch_time: 0.0min
+Epoch:[1/2](860/1122), loss: 3.8771, logits_loss: 3.8771, aux_loss: 0.0000, lr: 0.00035569, epoch_time: 0.0min
+Epoch:[1/2](880/1122), loss: 3.9465, logits_loss: 3.9465, aux_loss: 0.0000, lr: 0.00034978, epoch_time: 0.0min
+Epoch:[1/2](900/1122), loss: 3.7602, logits_loss: 3.7602, aux_loss: 0.0000, lr: 0.00034381, epoch_time: 0.0min
+Epoch:[1/2](920/1122), loss: 3.7396, logits_loss: 3.7396, aux_loss: 0.0000, lr: 0.00033779, epoch_time: 0.0min
+Epoch:[1/2](940/1122), loss: 3.6803, logits_loss: 3.6803, aux_loss: 0.0000, lr: 0.00033171, epoch_time: 0.0min
+Epoch:[1/2](960/1122), loss: 3.7078, logits_loss: 3.7078, aux_loss: 0.0000, lr: 0.00032559, epoch_time: 0.0min
+Epoch:[1/2](980/1122), loss: 3.6538, logits_loss: 3.6538, aux_loss: 0.0000, lr: 0.00031944, epoch_time: 0.0min
+Epoch:[1/2](1000/1122), loss: 3.9866, logits_loss: 3.9866, aux_loss: 0.0000, lr: 0.00031324, epoch_time: 0.0min
+Epoch:[1/2](1020/1122), loss: 3.5812, logits_loss: 3.5812, aux_loss: 0.0000, lr: 0.00030702, epoch_time: 0.0min
+Epoch:[1/2](1040/1122), loss: 3.6936, logits_loss: 3.6936, aux_loss: 0.0000, lr: 0.00030077, epoch_time: 0.0min
+Epoch:[1/2](1060/1122), loss: 3.5197, logits_loss: 3.5197, aux_loss: 0.0000, lr: 0.00029451, epoch_time: 0.0min
+Epoch:[1/2](1080/1122), loss: 3.4088, logits_loss: 3.4088, aux_loss: 0.0000, lr: 0.00028822, epoch_time: 0.0min
+Epoch:[1/2](1100/1122), loss: 3.5056, logits_loss: 3.5056, aux_loss: 0.0000, lr: 0.00028193, epoch_time: 0.0min
+Epoch:[1/2](1120/1122), loss: 3.5407, logits_loss: 3.5407, aux_loss: 0.0000, lr: 0.00027563, epoch_time: 0.0min
+Epoch:[1/2](1122/1122), loss: 3.2637, logits_loss: 3.2637, aux_loss: 0.0000, lr: 0.00027500, epoch_time: 0.0min
+Epoch:[2/2](20/1122), loss: 3.3572, logits_loss: 3.3572, aux_loss: 0.0000, lr: 0.00026870, epoch_time: 0.0min
+Epoch:[2/2](40/1122), loss: 3.2004, logits_loss: 3.2004, aux_loss: 0.0000, lr: 0.00026241, epoch_time: 0.0min
+Epoch:[2/2](60/1122), loss: 3.2228, logits_loss: 3.2228, aux_loss: 0.0000, lr: 0.00025612, epoch_time: 0.0min
+Epoch:[2/2](80/1122), loss: 3.0704, logits_loss: 3.0704, aux_loss: 0.0000, lr: 0.00024985, epoch_time: 0.0min
+Epoch:[2/2](100/1122), loss: 3.4314, logits_loss: 3.4314, aux_loss: 0.0000, lr: 0.00024360, epoch_time: 0.0min
+Epoch:[2/2](120/1122), loss: 3.4480, logits_loss: 3.4480, aux_loss: 0.0000, lr: 0.00023738, epoch_time: 0.0min
+Epoch:[2/2](140/1122), loss: 3.1527, logits_loss: 3.1527, aux_loss: 0.0000, lr: 0.00023118, epoch_time: 0.0min
+Epoch:[2/2](160/1122), loss: 3.0273, logits_loss: 3.0273, aux_loss: 0.0000, lr: 0.00022502, epoch_time: 0.0min
+Epoch:[2/2](180/1122), loss: 3.2548, logits_loss: 3.2548, aux_loss: 0.0000, lr: 0.00021890, epoch_time: 0.0min
+Epoch:[2/2](200/1122), loss: 3.1350, logits_loss: 3.1350, aux_loss: 0.0000, lr: 0.00021282, epoch_time: 0.0min
+Epoch:[2/2](220/1122), loss: 3.2644, logits_loss: 3.2644, aux_loss: 0.0000, lr: 0.00020679, epoch_time: 0.0min
+Epoch:[2/2](240/1122), loss: 3.1792, logits_loss: 3.1792, aux_loss: 0.0000, lr: 0.00020081, epoch_time: 0.0min
+Epoch:[2/2](260/1122), loss: 2.9911, logits_loss: 2.9911, aux_loss: 0.0000, lr: 0.00019490, epoch_time: 0.0min
+Epoch:[2/2](280/1122), loss: 2.9876, logits_loss: 2.9876, aux_loss: 0.0000, lr: 0.00018904, epoch_time: 0.0min
+Epoch:[2/2](300/1122), loss: 3.4790, logits_loss: 3.4790, aux_loss: 0.0000, lr: 0.00018325, epoch_time: 0.0min
+Epoch:[2/2](320/1122), loss: 3.3092, logits_loss: 3.3092, aux_loss: 0.0000, lr: 0.00017754, epoch_time: 0.0min
+Epoch:[2/2](340/1122), loss: 3.3192, logits_loss: 3.3192, aux_loss: 0.0000, lr: 0.00017190, epoch_time: 0.0min
+Epoch:[2/2](360/1122), loss: 3.1359, logits_loss: 3.1359, aux_loss: 0.0000, lr: 0.00016634, epoch_time: 0.0min
+Epoch:[2/2](380/1122), loss: 3.4501, logits_loss: 3.4501, aux_loss: 0.0000, lr: 0.00016087, epoch_time: 0.0min
+Epoch:[2/2](400/1122), loss: 3.0189, logits_loss: 3.0189, aux_loss: 0.0000, lr: 0.00015548, epoch_time: 0.0min
+Epoch:[2/2](420/1122), loss: 2.9499, logits_loss: 2.9499, aux_loss: 0.0000, lr: 0.00015019, epoch_time: 0.0min
+Epoch:[2/2](440/1122), loss: 3.2845, logits_loss: 3.2845, aux_loss: 0.0000, lr: 0.00014500, epoch_time: 0.0min
+Epoch:[2/2](460/1122), loss: 3.1483, logits_loss: 3.1483, aux_loss: 0.0000, lr: 0.00013991, epoch_time: 0.0min
+Epoch:[2/2](480/1122), loss: 3.2462, logits_loss: 3.2462, aux_loss: 0.0000, lr: 0.00013493, epoch_time: 0.0min
+Epoch:[2/2](500/1122), loss: 3.1329, logits_loss: 3.1329, aux_loss: 0.0000, lr: 0.00013005, epoch_time: 0.0min
+Epoch:[2/2](520/1122), loss: 3.0978, logits_loss: 3.0978, aux_loss: 0.0000, lr: 0.00012529, epoch_time: 0.0min
+Epoch:[2/2](540/1122), loss: 3.4233, logits_loss: 3.4233, aux_loss: 0.0000, lr: 0.00012065, epoch_time: 0.0min
+Epoch:[2/2](560/1122), loss: 3.2023, logits_loss: 3.2023, aux_loss: 0.0000, lr: 0.00011612, epoch_time: 0.0min
+Epoch:[2/2](580/1122), loss: 3.0995, logits_loss: 3.0995, aux_loss: 0.0000, lr: 0.00011173, epoch_time: 0.0min
+Epoch:[2/2](600/1122), loss: 3.0053, logits_loss: 3.0053, aux_loss: 0.0000, lr: 0.00010746, epoch_time: 0.0min
+Epoch:[2/2](620/1122), loss: 2.9380, logits_loss: 2.9380, aux_loss: 0.0000, lr: 0.00010332, epoch_time: 0.0min
+Epoch:[2/2](640/1122), loss: 3.2213, logits_loss: 3.2213, aux_loss: 0.0000, lr: 0.00009931, epoch_time: 0.0min
+Epoch:[2/2](660/1122), loss: 3.0592, logits_loss: 3.0592, aux_loss: 0.0000, lr: 0.00009545, epoch_time: 0.0min
+Epoch:[2/2](680/1122), loss: 3.3071, logits_loss: 3.3071, aux_loss: 0.0000, lr: 0.00009172, epoch_time: 0.0min
+Epoch:[2/2](700/1122), loss: 3.1060, logits_loss: 3.1060, aux_loss: 0.0000, lr: 0.00008814, epoch_time: 0.0min
+Epoch:[2/2](720/1122), loss: 3.0388, logits_loss: 3.0388, aux_loss: 0.0000, lr: 0.00008470, epoch_time: 0.0min
+Epoch:[2/2](740/1122), loss: 2.8755, logits_loss: 2.8755, aux_loss: 0.0000, lr: 0.00008142, epoch_time: 0.0min
+Epoch:[2/2](760/1122), loss: 3.0959, logits_loss: 3.0959, aux_loss: 0.0000, lr: 0.00007828, epoch_time: 0.0min
+Epoch:[2/2](780/1122), loss: 3.2509, logits_loss: 3.2509, aux_loss: 0.0000, lr: 0.00007530, epoch_time: 0.0min
+Epoch:[2/2](800/1122), loss: 2.9304, logits_loss: 2.9304, aux_loss: 0.0000, lr: 0.00007248, epoch_time: 0.0min
+Epoch:[2/2](820/1122), loss: 3.0681, logits_loss: 3.0681, aux_loss: 0.0000, lr: 0.00006981, epoch_time: 0.0min
+Epoch:[2/2](840/1122), loss: 3.1374, logits_loss: 3.1374, aux_loss: 0.0000, lr: 0.00006731, epoch_time: 0.0min
+Epoch:[2/2](860/1122), loss: 2.8723, logits_loss: 2.8723, aux_loss: 0.0000, lr: 0.00006497, epoch_time: 0.0min
+Epoch:[2/2](880/1122), loss: 3.2341, logits_loss: 3.2341, aux_loss: 0.0000, lr: 0.00006279, epoch_time: 0.0min
+Epoch:[2/2](900/1122), loss: 2.6553, logits_loss: 2.6553, aux_loss: 0.0000, lr: 0.00006078, epoch_time: 0.0min
+Epoch:[2/2](920/1122), loss: 3.1858, logits_loss: 3.1858, aux_loss: 0.0000, lr: 0.00005894, epoch_time: 0.0min
+Epoch:[2/2](940/1122), loss: 3.0867, logits_loss: 3.0867, aux_loss: 0.0000, lr: 0.00005726, epoch_time: 0.0min
+Epoch:[2/2](960/1122), loss: 2.7599, logits_loss: 2.7599, aux_loss: 0.0000, lr: 0.00005576, epoch_time: 0.0min
+Epoch:[2/2](980/1122), loss: 2.9668, logits_loss: 2.9668, aux_loss: 0.0000, lr: 0.00005443, epoch_time: 0.0min
+Epoch:[2/2](1000/1122), loss: 3.0170, logits_loss: 3.0170, aux_loss: 0.0000, lr: 0.00005327, epoch_time: 0.0min
+Epoch:[2/2](1020/1122), loss: 2.7284, logits_loss: 2.7284, aux_loss: 0.0000, lr: 0.00005229, epoch_time: 0.0min
+Epoch:[2/2](1040/1122), loss: 2.6420, logits_loss: 2.6420, aux_loss: 0.0000, lr: 0.00005148, epoch_time: 0.0min
+Epoch:[2/2](1060/1122), loss: 2.8967, logits_loss: 2.8967, aux_loss: 0.0000, lr: 0.00005085, epoch_time: 0.0min
+Epoch:[2/2](1080/1122), loss: 3.3067, logits_loss: 3.3067, aux_loss: 0.0000, lr: 0.00005039, epoch_time: 0.0min
+Epoch:[2/2](1100/1122), loss: 2.7785, logits_loss: 2.7785, aux_loss: 0.0000, lr: 0.00005011, epoch_time: 0.0min
+Epoch:[2/2](1120/1122), loss: 3.0728, logits_loss: 3.0728, aux_loss: 0.0000, lr: 0.00005000, epoch_time: 0.0min
+Epoch:[2/2](1122/1122), loss: 3.2065, logits_loss: 3.2065, aux_loss: 0.0000, lr: 0.00005000, epoch_time: 0.0min

@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.DS_Store
+out
+website/
+docs-minimind/
+
+# Local training artifacts (do not upload)
+checkpoints/
+minimind-3/
+dataset/dir/
+dataset/*.jsonl
+*.pth
+*.safetensors
